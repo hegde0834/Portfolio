@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Akshay Madhukeshwar Hegde — Resume</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        font-family: 'Segoe UI', Inter, Arial, sans-serif;
+        color: #0f172a;
+        background: #f1f5f9;
+        margin: 0;
+        padding: 32px 16px;
+        line-height: 1.5;
+      }
+      .toolbar {
+        max-width: 820px;
+        margin: 0 auto 16px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+      }
+      .btn {
+        background: #7c5cfc;
+        color: #fff;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      .sheet {
+        max-width: 820px;
+        margin: 0 auto;
+        background: #fff;
+        padding: 40px 48px;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      }
+      h1 { margin: 0; font-size: 26px; color: #0f172a; }
+      .subtitle { color: #475569; font-weight: 600; margin-top: 4px; }
+      .meta { margin-top: 8px; font-size: 13px; color: #475569; }
+      .meta a { color: #5b21b6; text-decoration: none; }
+      h2 {
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #5b21b6;
+        border-bottom: 1.5px solid #e2e8f0;
+        padding-bottom: 4px;
+        margin-top: 24px;
+        margin-bottom: 10px;
+      }
+      .item { margin-bottom: 14px; }
+      .item-header { display: flex; justify-content: space-between; font-weight: 700; font-size: 15px; }
+      .item-sub { font-size: 13px; color: #475569; margin-bottom: 4px; }
+      ul { margin: 6px 0 0 18px; padding: 0; font-size: 14px; color: #334155; }
+      li { margin-bottom: 4px; }
+      .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; font-size: 14px; }
+      @media print {
+        body { background: #fff; padding: 0; }
+        .toolbar { display: none; }
+        .sheet { box-shadow: none; padding: 20px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <button class="btn" onclick="window.print()">Save / Print as PDF</button>
+    </div>
+    <main class="sheet">
+      <h1>Akshay Madhukeshwar Hegde</h1>
+      <div class="subtitle">Full Stack Developer | Software Developer | Machine Learning Intern | MCA Student</div>
+      <div class="meta">
+        Mysuru, Karnataka, India &middot;
+        <a href="mailto:hegde0834@gmail.com">hegde0834@gmail.com</a> &middot;
+        <a href="https://github.com/hegde0834">github.com/hegde0834</a> &middot;
+        <a href="https://www.linkedin.com/in/akshay-hegde-305938317">LinkedIn</a>
+      </div>
+
+      <h2>Education</h2>
+      <div class="item">
+        <div class="item-header">
+          <span>Master of Computer Applications (MCA)</span>
+          <span>2025 – 2027</span>
+        </div>
+        <div class="item-sub">National Institute of Engineering (NIE), Mysuru &middot; Affiliated with VTU (Currently Pursuing)</div>
+      </div>
+      <div class="item">
+        <div class="item-header">
+          <span>Bachelor of Computer Applications (BCA)</span>
+          <span>Completed</span>
+        </div>
+        <div class="item-sub">NIE First Grade College, Mysuru</div>
+      </div>
+
+      <h2>Technical Skills</h2>
+      <div class="skills-grid">
+        <div><strong>Frontend:</strong> React.js, JavaScript, TypeScript, Tailwind CSS, HTML5, CSS3</div>
+        <div><strong>Backend:</strong> Node.js, Express.js, PHP, Flask, REST APIs</div>
+        <div><strong>Languages:</strong> Python, JavaScript, C, PHP</div>
+        <div><strong>Databases:</strong> MySQL, Firebase, Cloud Firestore</div>
+        <div><strong>AI &amp; ML:</strong> Machine Learning, TensorFlow, XGBoost, OpenCV, MediaPipe</div>
+        <div><strong>Tools:</strong> Git, GitHub, VS Code, Vite</div>
+      </div>
+
+      <h2>Key Projects</h2>
+      <div class="item">
+        <div class="item-header">
+          <span>Smart Assistive Communication System Using Indian Sign Language</span>
+          <span>Python, Flask, MediaPipe, XGBoost, OpenCV</span>
+        </div>
+        <ul>
+          <li>Real-time A–Z ISL alphabet recognition via webcam hand-landmark detection and XGBoost classification.</li>
+          <li>Supports text formation, text-to-speech, language translation, interactive quizzes, and video lessons.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="item-header">
+          <span>Mysuru Drive – Car Rental System</span>
+          <span>React, PHP, MySQL</span>
+        </div>
+        <ul>
+          <li>Full-stack self-drive car rental platform with fleet catalog, dynamic pricing, instant booking, and admin dashboard.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="item-header">
+          <span>CelebrationCraft – Event Booking Application</span>
+          <span>React, Firebase Auth, Cloud Firestore</span>
+        </div>
+        <ul>
+          <li>Interactive event decor &amp; celebration package discovery, customization, and booking platform.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="item-header">
+          <span>SAMANVAYA 2.0 – MCA College Fest Website</span>
+          <span>TypeScript, React, Tailwind CSS</span>
+        </div>
+        <ul>
+          <li>Responsive digital platform for NIE Mysuru MCA fest event information and navigation.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="item-header">
+          <span>Library Management System</span>
+          <span>PHP, MySQL, HTML, CSS</span>
+        </div>
+        <ul>
+          <li>Supports book catalog management, search, issue/return tracking, availability status, and pagination.</li>
+        </ul>
+      </div>
+    </main>
+  </body>
+</html>
