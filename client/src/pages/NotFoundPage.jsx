@@ -1,14 +1,14 @@
-import { Helmet } from 'react-helmet-async';
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Terminal } from 'lucide-react';
 
 export default function NotFoundPage() {
+  useEffect(() => {
+    document.title = '404 — Page Not Found | Akshay Hegde';
+  }, []);
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-bg-primary px-4">
-      <Helmet>
-        <title>404 — Page Not Found | Akshay Hegde</title>
-      </Helmet>
-
       <div className="glass-card max-w-md w-full rounded-3xl p-8 text-center">
         <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-primary/15 text-accent-secondary">
           <Terminal className="h-7 w-7" />

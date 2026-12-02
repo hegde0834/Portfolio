@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { Helmet } from 'react-helmet-async';
+import { useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import Navbar from '../components/Navbar';
 import ScrollProgress from '../components/ScrollProgress';
@@ -24,18 +23,12 @@ export default function HomePage() {
   const { profile, githubData, projects, loading } = usePortfolioData();
   const [selectedProject, setSelectedProject] = useState(null);
 
+  useEffect(() => {
+    document.title = `${PERSONAL_INFO.displayName} | Full Stack Developer & AI/ML Engineer`;
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
-      <Helmet>
-        <title>{PERSONAL_INFO.displayName} | Full Stack Developer &amp; AI/ML Engineer</title>
-        <meta
-          name="description"
-          content={`${PERSONAL_INFO.fullName} — Full Stack Developer, Software Developer, Machine Learning Intern, and MCA Student at NIE Mysuru.`}
-        />
-        <meta property="og:title" content={`${PERSONAL_INFO.displayName} — Developer Portfolio`} />
-        <meta property="og:description" content={PERSONAL_INFO.tagline} />
-        <meta property="og:type" content="website" />
-      </Helmet>
 
       <ScrollProgress />
       <CustomCursor />
