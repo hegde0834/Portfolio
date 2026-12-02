@@ -11,8 +11,8 @@ export default {
           card: 'var(--bg-card)',
         },
         accent: {
-          primary: '#7C5CFC',
-          secondary: '#00D4FF',
+          primary: '#7E22CE',
+          secondary: '#C084FC',
         },
         text: {
           primary: 'var(--text-primary)',

@@ -37,7 +37,7 @@ export default function CustomCursor() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-30 hidden lg:block transition-opacity duration-300"
       style={{
-        background: `radial-gradient(420px circle at ${pos.x}px ${pos.y}px, rgba(124, 92, 252, 0.08), transparent 75%)`,
+        background: `radial-gradient(420px circle at ${pos.x}px ${pos.y}px, rgba(192, 132, 252, 0.1), transparent 75%)`,
       }}
     />
   );
