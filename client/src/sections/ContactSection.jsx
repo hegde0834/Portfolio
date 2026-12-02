@@ -1,67 +1,28 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
-  AlertCircle,
-  CheckCircle2,
+  ArrowUpRight,
+  Check,
+  Copy,
   Github,
   Linkedin,
-  Loader2,
   Mail,
   MapPin,
-  Send,
 } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import { PERSONAL_INFO } from '../data/portfolioData';
-import { sendContactMessage } from '../services/api';
-
-const INITIAL_FORM = {
-  name: '',
-  email: '',
-  subject: '',
-  message: '',
-  website: '', // honeypot
-};
-
-const INPUT_CLASSES =
-  'w-full rounded-xl border border-slate-300 dark:border-slate-700/80 bg-white dark:bg-[#0B101E] px-4 py-3 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-400 caret-accent-secondary focus:border-accent-secondary focus:ring-2 focus:ring-accent-secondary/20 focus:outline-none transition-colors';
 
 export default function ContactSection() {
-  const [form, setForm] = useState(INITIAL_FORM);
-  const [fieldErrors, setFieldErrors] = useState({});
-  const [status, setStatus] = useState({ type: 'idle', message: '' });
-  const [submitting, setSubmitting] = useState(false);
+  const [copied, setCopied] = useState(false);
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
-    if (fieldErrors[name]) {
-      setFieldErrors((prev) => ({ ...prev, [name]: '' }));
-    }
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setStatus({ type: 'idle', message: '' });
-    setFieldErrors({});
-    setSubmitting(true);
-
+  const handleCopyEmail = async () => {
     try {
-      const response = await sendContactMessage(form);
-      setStatus({
-        type: 'success',
-        message: response.message || 'Thank you! Your message has been sent.',
-      });
-      setForm(INITIAL_FORM);
-    } catch (error) {
-      if (error.errors) {
-        setFieldErrors(error.errors);
-      }
-      setStatus({
-        type: 'error',
-        message: error.message || 'Failed to send message. Please try again.',
-      });
-    } finally {
-      setSubmitting(false);
+      await navigator.clipboard.writeText(PERSONAL_INFO.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // Fallback if clipboard permission is unavailable
+      window.location.href = `mailto:${PERSONAL_INFO.email}`;
     }
   };
 
@@ -74,27 +35,92 @@ export default function ContactSection() {
           subtitle="Open to software developer roles, full-stack opportunities, ML internships, and collaborative projects."
         />
 
-        <div className="grid gap-8 lg:grid-cols-12">
-          {/* Contact Details */}
+        <div className="grid gap-6 lg:grid-cols-12 items-stretch">
+          {/* Direct Email CTA Card */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.45 }}
-            className="lg:col-span-5 space-y-4"
+            className="lg:col-span-6 glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-accent-primary/15 blur-3xl"
+            />
+
+            <div>
+              <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-accent-primary to-accent-secondary text-white shadow-lg shadow-accent-primary/20 mb-5">
+                <Mail className="h-6 w-6" />
+              </div>
+
+              <h3 className="text-2xl font-bold text-text-primary">
+                Send a Direct Email
+              </h3>
+              <p className="mt-3 text-sm sm:text-base text-text-secondary leading-relaxed">
+                Have a project idea, internship, or full-time opportunity in mind? Reach out directly via email and I&apos;ll get back to you promptly.
+              </p>
+
+              <div className="mt-6 rounded-xl border border-slate-700/35 bg-bg-secondary/70 px-4 py-3 flex items-center justify-between gap-3">
+                <span className="font-mono text-sm sm:text-base font-semibold text-accent-secondary truncate">
+                  {PERSONAL_INFO.email}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-bg-card px-3 py-1.5 text-xs font-semibold text-text-primary border border-slate-700/40 hover:border-accent-secondary/60 transition-colors"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-emerald-400" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" />
+                      Copy
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+
+            <div className="mt-8">
+              <a
+                href={`mailto:${PERSONAL_INFO.email}?subject=Hello%20Akshay%20%E2%80%94%20Portfolio%20Inquiry`}
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent-primary to-accent-secondary px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-accent-primary/25 hover:opacity-95 transition-opacity"
+              >
+                <Mail className="h-4 w-4" />
+                Email {PERSONAL_INFO.email}
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
+          </motion.div>
+
+          {/* Direct Contact Channels */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, delay: 0.08 }}
+            className="lg:col-span-6 grid gap-4 sm:grid-cols-2"
           >
             <a
               href={`mailto:${PERSONAL_INFO.email}`}
-              className="glass-card rounded-2xl p-5 flex items-center gap-4 hover:border-accent-primary/50 transition-colors"
+              className="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-accent-primary/50 transition-colors group"
             >
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent-primary/15 text-accent-primary">
-                <Mail className="h-5 w-5" />
+              <div className="flex items-center justify-between">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-primary/15 text-accent-primary">
+                  <Mail className="h-5 w-5" />
+                </div>
+                <ArrowUpRight className="h-4 w-4 text-text-secondary group-hover:text-accent-secondary transition-colors" />
               </div>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
-                  Email
+                  Direct Mail
                 </p>
-                <p className="text-sm sm:text-base font-semibold text-text-primary">
+                <p className="mt-1 text-sm font-semibold text-text-primary break-all">
                   {PERSONAL_INFO.email}
                 </p>
               </div>
@@ -104,16 +130,19 @@ export default function ContactSection() {
               href={PERSONAL_INFO.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="glass-card rounded-2xl p-5 flex items-center gap-4 hover:border-accent-primary/50 transition-colors"
+              className="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-accent-primary/50 transition-colors group"
             >
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent-secondary/15 text-accent-secondary">
-                <Github className="h-5 w-5" />
+              <div className="flex items-center justify-between">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-secondary/15 text-accent-secondary">
+                  <Github className="h-5 w-5" />
+                </div>
+                <ArrowUpRight className="h-4 w-4 text-text-secondary group-hover:text-accent-secondary transition-colors" />
               </div>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
                   GitHub
                 </p>
-                <p className="text-sm sm:text-base font-semibold text-text-primary">
+                <p className="mt-1 text-sm font-semibold text-text-primary">
                   github.com/hegde0834
                 </p>
               </div>
@@ -123,172 +152,38 @@ export default function ContactSection() {
               href={PERSONAL_INFO.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="glass-card rounded-2xl p-5 flex items-center gap-4 hover:border-accent-primary/50 transition-colors"
+              className="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-accent-primary/50 transition-colors group"
             >
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-500/15 text-blue-400">
-                <Linkedin className="h-5 w-5" />
+              <div className="flex items-center justify-between">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-500/15 text-blue-400">
+                  <Linkedin className="h-5 w-5" />
+                </div>
+                <ArrowUpRight className="h-4 w-4 text-text-secondary group-hover:text-accent-secondary transition-colors" />
               </div>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
                   LinkedIn
                 </p>
-                <p className="text-sm sm:text-base font-semibold text-text-primary">
+                <p className="mt-1 text-sm font-semibold text-text-primary">
                   Akshay Hegde
                 </p>
               </div>
             </a>
 
-            <div className="glass-card rounded-2xl p-5 flex items-center gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+            <div className="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
                 <MapPin className="h-5 w-5" />
               </div>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
                   Location
                 </p>
-                <p className="text-sm sm:text-base font-semibold text-text-primary">
+                <p className="mt-1 text-sm font-semibold text-text-primary">
                   {PERSONAL_INFO.location}
                 </p>
               </div>
             </div>
           </motion.div>
-
-          {/* Contact Form */}
-          <motion.form
-            onSubmit={handleSubmit}
-            noValidate
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, delay: 0.1 }}
-            className="lg:col-span-7 glass-card rounded-2xl p-6 sm:p-8 space-y-5"
-          >
-            {/* Honeypot for spam bots */}
-            <input
-              type="text"
-              name="website"
-              value={form.website}
-              onChange={handleChange}
-              tabIndex={-1}
-              autoComplete="off"
-              className="hidden"
-              aria-hidden="true"
-            />
-
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div>
-                <label htmlFor="contact-name" className="block text-xs font-semibold uppercase tracking-wider text-text-secondary mb-2">
-                  Your Name
-                </label>
-                <input
-                  id="contact-name"
-                  type="text"
-                  name="name"
-                  required
-                  value={form.name}
-                  onChange={handleChange}
-                  placeholder="Akshay Hegde"
-                  className={INPUT_CLASSES}
-                />
-                {fieldErrors.name && (
-                  <p className="mt-1.5 text-xs text-rose-400">{fieldErrors.name}</p>
-                )}
-              </div>
-
-              <div>
-                <label htmlFor="contact-email" className="block text-xs font-semibold uppercase tracking-wider text-text-secondary mb-2">
-                  Email Address
-                </label>
-                <input
-                  id="contact-email"
-                  type="email"
-                  name="email"
-                  required
-                  value={form.email}
-                  onChange={handleChange}
-                  placeholder="you@example.com"
-                  className={INPUT_CLASSES}
-                />
-                {fieldErrors.email && (
-                  <p className="mt-1.5 text-xs text-rose-400">{fieldErrors.email}</p>
-                )}
-              </div>
-            </div>
-
-            <div>
-              <label htmlFor="contact-subject" className="block text-xs font-semibold uppercase tracking-wider text-text-secondary mb-2">
-                Subject
-              </label>
-              <input
-                id="contact-subject"
-                type="text"
-                name="subject"
-                required
-                value={form.subject}
-                onChange={handleChange}
-                placeholder="Software Developer Opportunity / Project Collaboration"
-                className={INPUT_CLASSES}
-              />
-              {fieldErrors.subject && (
-                <p className="mt-1.5 text-xs text-rose-400">{fieldErrors.subject}</p>
-              )}
-            </div>
-
-            <div>
-              <label htmlFor="contact-message" className="block text-xs font-semibold uppercase tracking-wider text-text-secondary mb-2">
-                Message
-              </label>
-              <textarea
-                id="contact-message"
-                name="message"
-                rows={5}
-                required
-                value={form.message}
-                onChange={handleChange}
-                placeholder="Tell me about your project, role, or idea..."
-                className={`${INPUT_CLASSES} resize-y`}
-              />
-              {fieldErrors.message && (
-                <p className="mt-1.5 text-xs text-rose-400">{fieldErrors.message}</p>
-              )}
-            </div>
-
-            {status.type !== 'idle' && (
-              <div
-                role="alert"
-                className={`flex items-start gap-2.5 rounded-xl p-3.5 text-sm ${
-                  status.type === 'success'
-                    ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
-                    : 'bg-rose-500/15 text-rose-300 border border-rose-500/30'
-                }`}
-              >
-                {status.type === 'success' ? (
-                  <CheckCircle2 className="h-5 w-5 shrink-0" />
-                ) : (
-                  <AlertCircle className="h-5 w-5 shrink-0" />
-                )}
-                <span>{status.message}</span>
-              </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={submitting}
-              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent-primary to-accent-secondary px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-accent-primary/25 hover:opacity-95 disabled:opacity-60 transition-all"
-            >
-              {submitting ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  Sending...
-                </>
-              ) : (
-                <>
-                  <Send className="h-4 w-4" />
-                  Send Message
-                </>
-              )}
-            </button>
-          </motion.form>
         </div>
       </div>
     </section>
