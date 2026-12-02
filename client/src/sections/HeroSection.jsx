@@ -148,7 +148,7 @@ export default function HeroSection({ profile }) {
 
               {/* Central Glass Profile Card */}
               <div className="relative z-10 flex flex-col items-center justify-center rounded-3xl glass-card p-6 sm:p-8 shadow-2xl border border-white/10 text-center w-64 sm:w-72">
-                <div className="relative h-28 w-28 sm:h-32 sm:w-32 rounded-2xl overflow-hidden border-2 border-accent-secondary/50 shadow-lg bg-gradient-to-br from-accent-primary/30 to-accent-secondary/30 flex items-center justify-center">
+                <div className="relative h-28 w-28 sm:h-32 sm:w-32 rounded-full overflow-hidden border-2 border-accent-secondary/60 ring-4 ring-accent-primary/20 shadow-lg bg-gradient-to-br from-accent-primary/30 to-accent-secondary/30 flex items-center justify-center">
                   {avatarUrl ? (
                     <img
                       src={avatarUrl}
