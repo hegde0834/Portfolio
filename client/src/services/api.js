@@ -9,7 +9,12 @@ async function requestJson(url, options = {}) {
     ...options,
   });
 
-  const data = await response.json().catch(() => ({}));
+  const contentType = response.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    throw new Error(`Expected JSON response from ${url}`);
+  }
+
+  const data = await response.json();
   if (!response.ok) {
     const error = new Error(data.message || `Request failed with status ${response.status}`);
     error.status = response.status;
@@ -22,6 +27,7 @@ async function requestJson(url, options = {}) {
 export async function getGitHubProfile() {
   try {
     const res = await requestJson(`${API_BASE}/github/profile`);
+    if (!res?.data) throw new Error('Missing profile data');
     return res.data;
   } catch {
     // Direct public GitHub API fallback if backend is unavailable
@@ -34,6 +40,7 @@ export async function getGitHubProfile() {
 export async function getGitHubRepositories() {
   try {
     const res = await requestJson(`${API_BASE}/github/repositories`);
+    if (!res?.data?.repositories) throw new Error('Missing repositories data');
     return res.data;
   } catch {
     const res = await fetch('https://api.github.com/users/hegde0834/repos?per_page=100&sort=updated');
@@ -226,6 +233,7 @@ const CURATED_PROJECTS_FALLBACK = [
 export async function getProjects() {
   try {
     const res = await requestJson(`${API_BASE}/projects`);
+    if (!Array.isArray(res?.data)) throw new Error('Missing projects array');
     return res.data;
   } catch {
     try {

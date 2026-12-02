@@ -23,9 +23,11 @@ export function usePortfolioData() {
 
         if (!active) return;
 
-        if (profileRes.status === 'fulfilled') setProfile(profileRes.value);
-        if (reposRes.status === 'fulfilled') setGithubData(reposRes.value);
-        if (projectsRes.status === 'fulfilled') setProjects(projectsRes.value);
+        if (profileRes.status === 'fulfilled' && profileRes.value) setProfile(profileRes.value);
+        if (reposRes.status === 'fulfilled' && reposRes.value) setGithubData(reposRes.value);
+        if (projectsRes.status === 'fulfilled' && Array.isArray(projectsRes.value)) {
+          setProjects(projectsRes.value);
+        }
 
         if (
           profileRes.status === 'rejected' &&
