@@ -6,7 +6,6 @@ import {
   GitFork,
   Github,
   Star,
-  Users,
 } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import { PERSONAL_INFO } from '../data/portfolioData';
@@ -86,20 +85,13 @@ export default function GitHubSection({ profile, githubData, loading }) {
                   </p>
                 )}
 
-                <div className="mt-6 grid grid-cols-3 gap-2 text-center">
+                <div className="mt-6 grid grid-cols-2 gap-3 text-center">
                   <div className="rounded-xl bg-bg-secondary/80 p-3 border border-slate-700/30">
                     <FolderGit2 className="mx-auto h-4 w-4 text-accent-secondary mb-1" />
                     <div className="text-base font-bold text-text-primary">
                       {profile?.public_repos ?? repos.length}
                     </div>
                     <div className="text-[11px] text-text-secondary">Repos</div>
-                  </div>
-                  <div className="rounded-xl bg-bg-secondary/80 p-3 border border-slate-700/30">
-                    <Users className="mx-auto h-4 w-4 text-accent-primary mb-1" />
-                    <div className="text-base font-bold text-text-primary">
-                      {profile?.followers ?? 0}
-                    </div>
-                    <div className="text-[11px] text-text-secondary">Followers</div>
                   </div>
                   <div className="rounded-xl bg-bg-secondary/80 p-3 border border-slate-700/30">
                     <Star className="mx-auto h-4 w-4 text-amber-400 mb-1" />
