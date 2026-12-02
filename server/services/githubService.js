@@ -242,7 +242,7 @@ export async function fetchGitHubRepositories() {
 
     const rawRepos = await response.json();
     const repositories = rawRepos
-      .filter((r) => !r.fork)
+      .filter((r) => !r.fork && r.name?.toLowerCase() !== 'portfolio')
       .map(normalizeRepo)
       .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
 

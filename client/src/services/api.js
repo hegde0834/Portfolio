@@ -38,7 +38,8 @@ export async function getGitHubRepositories() {
   } catch {
     const res = await fetch('https://api.github.com/users/hegde0834/repos?per_page=100&sort=updated');
     if (!res.ok) throw new Error('Unable to load GitHub repositories');
-    const repos = await res.json();
+    const rawRepos = await res.json();
+    const repos = rawRepos.filter((r) => !r.fork && r.name?.toLowerCase() !== 'portfolio');
     const counts = {};
     let total = 0;
     for (const r of repos) {
